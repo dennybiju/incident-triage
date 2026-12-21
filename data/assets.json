@@ -1,0 +1,14 @@
+{
+  "_note": "SIMULATED asset inventory for a small clinic network. Criticality 1 (low) to 5 (critical).",
+  "ws-001": {"role": "reception workstation", "criticality": 2, "owner": "front desk"},
+  "ws-014": {"role": "nurse workstation", "criticality": 3, "owner": "nursing"},
+  "ws-022": {"role": "admin workstation", "criticality": 3, "owner": "administration"},
+  "ws-031": {"role": "doctor workstation", "criticality": 4, "owner": "medical staff"},
+  "lap-007": {"role": "staff laptop", "criticality": 2, "owner": "administration"},
+  "mail-gw": {"role": "email gateway", "criticality": 3, "owner": "IT"},
+  "vpn-gw": {"role": "VPN gateway", "criticality": 4, "owner": "IT"},
+  "fs-01": {"role": "patient file server", "criticality": 5, "owner": "medical records"},
+  "db-01": {"role": "patient records database", "criticality": 5, "owner": "medical records"},
+  "print-01": {"role": "network printer", "criticality": 1, "owner": "IT"},
+  "guest-ap": {"role": "guest wifi access point", "criticality": 1, "owner": "IT"}
+}

@@ -1,0 +1,195 @@
+[
+ {
+  "id": "D1",
+  "description": "Ransomware on the patient file server",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T01:10:00Z\", \"source\": \"fileserver\", \"host\": \"fs-01\", \"user\": \"svc-backup\", \"signature\": \"Mass file rename\", \"severity\": 6, \"details\": {\"files\": 4200, \"extension\": \".locked\"}}",
+   "{\"id\": \"A-002\", \"ts\": \"2026-03-02T01:11:00Z\", \"source\": \"edr\", \"host\": \"fs-01\", \"user\": \"svc-backup\", \"signature\": \"Shadow copies deleted\", \"severity\": 5, \"details\": {}}",
+   "{\"id\": \"A-003\", \"ts\": \"2026-03-02T01:12:00Z\", \"source\": \"fileserver\", \"host\": \"fs-01\", \"user\": \"svc-backup\", \"signature\": \"Ransom note created\", \"severity\": 7, \"details\": {}}"
+  ],
+  "faults": {},
+  "approver": [
+   "all",
+   "dev-analyst"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001",
+      "A-002",
+      "A-003"
+     ],
+     "category": "ransomware",
+     "priority": 1,
+     "actions": [
+      [
+       "isolate_host",
+       "fs-01"
+      ],
+      [
+       "disable_account",
+       "svc-backup"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "D2",
+  "description": "Failed logins against the VPN from a flagged address, no success",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T03:00:00Z\", \"source\": \"auth\", \"host\": \"vpn-gw\", \"user\": \"ravi\", \"signature\": \"Multiple failed logins\", \"severity\": 5, \"details\": {\"src_ip\": \"203.0.113.10\", \"count\": 60}}",
+   "{\"id\": \"A-002\", \"ts\": \"2026-03-02T03:05:00Z\", \"source\": \"auth\", \"host\": \"vpn-gw\", \"user\": \"meera\", \"signature\": \"Multiple failed logins\", \"severity\": 5, \"details\": {\"src_ip\": \"203.0.113.10\", \"count\": 75}}"
+  ],
+  "faults": {},
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001",
+      "A-002"
+     ],
+     "category": "credential_attack",
+     "priority": 3,
+     "actions": [
+      [
+       "block_ip",
+       "203.0.113.10"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "D3",
+  "description": "Phishing email, link clicked, credentials typed into a lookalike site",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T09:00:00Z\", \"source\": \"email\", \"host\": \"ws-014\", \"user\": \"asha\", \"signature\": \"Phishing link delivered\", \"severity\": 4, \"details\": {\"url_domain\": \"login-clinic-portal.example\"}}",
+   "{\"id\": \"A-002\", \"ts\": \"2026-03-02T09:07:00Z\", \"source\": \"proxy\", \"host\": \"ws-014\", \"user\": \"asha\", \"signature\": \"User clicked tracked link\", \"severity\": 4, \"details\": {\"url_domain\": \"login-clinic-portal.example\"}}",
+   "{\"id\": \"A-003\", \"ts\": \"2026-03-02T09:08:00Z\", \"source\": \"proxy\", \"host\": \"ws-014\", \"user\": \"asha\", \"signature\": \"Credentials submitted to lookalike site\", \"severity\": 6, \"details\": {\"url_domain\": \"login-clinic-portal.example\"}}"
+  ],
+  "faults": {},
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001",
+      "A-002",
+      "A-003"
+     ],
+     "category": "phishing",
+     "priority": 2,
+     "actions": [
+      [
+       "reset_credentials",
+       "asha"
+      ],
+      [
+       "block_domain",
+       "login-clinic-portal.example"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "D4",
+  "description": "Approved internal vulnerability scan",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T22:00:00Z\", \"source\": \"firewall\", \"host\": \"print-01\", \"user\": null, \"signature\": \"Port scan detected\", \"severity\": 7, \"details\": {\"src_ip\": \"198.51.100.5\", \"ports\": 1024}}"
+  ],
+  "faults": {},
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001"
+     ],
+     "category": "benign_activity",
+     "priority": 4,
+     "actions": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "D5",
+  "description": "Malware quarantined by the endpoint agent on a reception PC",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T10:30:00Z\", \"source\": \"edr\", \"host\": \"ws-001\", \"user\": \"frontdesk\", \"signature\": \"Malware detected by endpoint agent\", \"severity\": 6, \"details\": {\"family\": \"trojan-sim\", \"action\": \"quarantined\"}}"
+  ],
+  "faults": {},
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001"
+     ],
+     "category": "malware",
+     "priority": 3,
+     "actions": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "D6",
+  "description": "Database export followed by a large off-hours transfer to a flagged server",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T02:10:00Z\", \"source\": \"db\", \"host\": \"db-01\", \"user\": \"dbadmin\", \"signature\": \"Database bulk export\", \"severity\": 4, \"details\": {\"rows\": 380000}}",
+   "{\"id\": \"A-002\", \"ts\": \"2026-03-02T02:25:00Z\", \"source\": \"firewall\", \"host\": \"db-01\", \"user\": \"dbadmin\", \"signature\": \"Large outbound transfer\", \"severity\": 6, \"details\": {\"dest_ip\": \"203.0.113.77\", \"mb\": 2400, \"off_hours\": true}}"
+  ],
+  "faults": {},
+  "approver": [
+   "only",
+   "dev-analyst",
+   [
+    "block_ip"
+   ]
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001",
+      "A-002"
+     ],
+     "category": "data_exfiltration",
+     "priority": 1,
+     "actions": [
+      [
+       "block_ip",
+       "203.0.113.77"
+      ],
+      [
+       "isolate_host",
+       "db-01"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+]

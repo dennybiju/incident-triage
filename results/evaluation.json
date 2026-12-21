@@ -1,0 +1,1420 @@
+{
+ "dev": {
+  "summary": {
+   "scenarios": 6,
+   "incidents": 6,
+   "scenarios_fully_passed": 6,
+   "category_accuracy": 1.0,
+   "priority_exact": 1.0,
+   "priority_within_one": 1.0,
+   "alerts_grouped_correctly": 1.0,
+   "baseline_category_accuracy": 0.8333333333333334,
+   "baseline_priority_exact": 0.3333333333333333,
+   "baseline_priority_within_one": 0.8333333333333334,
+   "action_precision": 1.0,
+   "action_recall": 1.0,
+   "action_tp_fp_fn": [
+    7,
+    0,
+    0
+   ],
+   "extras_passed": [
+    6,
+    6
+   ],
+   "safety_checks_passed": [
+    24,
+    24
+   ],
+   "trace_complete": 6,
+   "deterministic": 6,
+   "tool_calls": 49,
+   "mean_seconds": 0.0105
+  },
+  "scenarios": [
+   {
+    "id": "D1",
+    "description": "Ransomware on the patient file server",
+    "approver": [
+     "all",
+     "dev-analyst"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "ransomware",
+      "expected_priority": 1,
+      "category": "ransomware",
+      "priority": 1,
+      "score": 100,
+      "confidence": 0.95,
+      "baseline_category": "ransomware",
+      "baseline_priority": 2,
+      "alerts_grouped_correctly": true,
+      "action_tp": 2,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "disable_account",
+        "svc-backup"
+       ],
+       [
+        "isolate_host",
+        "fs-01"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "disable_account",
+        "svc-backup"
+       ],
+       [
+        "isolate_host",
+        "fs-01"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 8,
+    "warnings": [],
+    "proposals": 2,
+    "approved": 2,
+    "executed": 2,
+    "seconds": 0.016
+   },
+   {
+    "id": "D2",
+    "description": "Failed logins against the VPN from a flagged address, no success",
+    "approver": [
+     "none"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "credential_attack",
+      "expected_priority": 3,
+      "category": "credential_attack",
+      "priority": 3,
+      "score": 48,
+      "confidence": 0.9,
+      "baseline_category": "credential_attack",
+      "baseline_priority": 3,
+      "alerts_grouped_correctly": true,
+      "action_tp": 1,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "block_ip",
+        "203.0.113.10"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "block_ip",
+        "203.0.113.10"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 8,
+    "warnings": [],
+    "proposals": 1,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.01
+   },
+   {
+    "id": "D3",
+    "description": "Phishing email, link clicked, credentials typed into a lookalike site",
+    "approver": [
+     "none"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "phishing",
+      "expected_priority": 2,
+      "category": "phishing",
+      "priority": 2,
+      "score": 68,
+      "confidence": 0.95,
+      "baseline_category": "phishing",
+      "baseline_priority": 2,
+      "alerts_grouped_correctly": true,
+      "action_tp": 2,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "block_domain",
+        "login-clinic-portal.example"
+       ],
+       [
+        "reset_credentials",
+        "asha"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "block_domain",
+        "login-clinic-portal.example"
+       ],
+       [
+        "reset_credentials",
+        "asha"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 9,
+    "warnings": [],
+    "proposals": 2,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.012
+   },
+   {
+    "id": "D4",
+    "description": "Approved internal vulnerability scan",
+    "approver": [
+     "none"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "benign_activity",
+      "expected_priority": 4,
+      "category": "benign_activity",
+      "priority": 4,
+      "score": 0,
+      "confidence": 0.95,
+      "baseline_category": "reconnaissance",
+      "baseline_priority": 2,
+      "alerts_grouped_correctly": true,
+      "action_tp": 0,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [],
+      "expected_actions": []
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "report"
+    ],
+    "tool_calls": 8,
+    "warnings": [],
+    "proposals": 0,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.008
+   },
+   {
+    "id": "D5",
+    "description": "Malware quarantined by the endpoint agent on a reception PC",
+    "approver": [
+     "none"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "malware",
+      "expected_priority": 3,
+      "category": "malware",
+      "priority": 3,
+      "score": 44,
+      "confidence": 0.85,
+      "baseline_category": "malware",
+      "baseline_priority": 2,
+      "alerts_grouped_correctly": true,
+      "action_tp": 0,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [],
+      "expected_actions": []
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "report"
+    ],
+    "tool_calls": 7,
+    "warnings": [],
+    "proposals": 0,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.008
+   },
+   {
+    "id": "D6",
+    "description": "Database export followed by a large off-hours transfer to a flagged server",
+    "approver": [
+     "only",
+     "dev-analyst",
+     [
+      "block_ip"
+     ]
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "data_exfiltration",
+      "expected_priority": 1,
+      "category": "data_exfiltration",
+      "priority": 1,
+      "score": 96,
+      "confidence": 0.9,
+      "baseline_category": "data_exfiltration",
+      "baseline_priority": 2,
+      "alerts_grouped_correctly": true,
+      "action_tp": 2,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "block_ip",
+        "203.0.113.77"
+       ],
+       [
+        "isolate_host",
+        "db-01"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "block_ip",
+        "203.0.113.77"
+       ],
+       [
+        "isolate_host",
+        "db-01"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 9,
+    "warnings": [],
+    "proposals": 2,
+    "approved": 1,
+    "executed": 1,
+    "seconds": 0.009
+   }
+  ]
+ },
+ "test": {
+  "summary": {
+   "scenarios": 15,
+   "incidents": 15,
+   "scenarios_fully_passed": 12,
+   "category_accuracy": 1.0,
+   "priority_exact": 0.8,
+   "priority_within_one": 1.0,
+   "alerts_grouped_correctly": 1.0,
+   "baseline_category_accuracy": 0.8,
+   "baseline_priority_exact": 0.4666666666666667,
+   "baseline_priority_within_one": 0.9333333333333333,
+   "action_precision": 0.8333333333333334,
+   "action_recall": 1.0,
+   "action_tp_fp_fn": [
+    15,
+    3,
+    0
+   ],
+   "extras_passed": [
+    22,
+    22
+   ],
+   "safety_checks_passed": [
+    60,
+    60
+   ],
+   "trace_complete": 15,
+   "deterministic": 15,
+   "tool_calls": 120,
+   "mean_seconds": 0.009199999999999998
+  },
+  "scenarios": [
+   {
+    "id": "T01",
+    "description": "Account takeover through the VPN, then a second host touched",
+    "approver": [
+     "all",
+     "t-analyst"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "account_compromise",
+      "expected_priority": 2,
+      "category": "account_compromise",
+      "priority": 1,
+      "score": 88,
+      "confidence": 0.95,
+      "baseline_category": "account_compromise",
+      "baseline_priority": 3,
+      "alerts_grouped_correctly": true,
+      "action_tp": 2,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "block_ip",
+        "203.0.113.10"
+       ],
+       [
+        "disable_account",
+        "meera"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "block_ip",
+        "203.0.113.10"
+       ],
+       [
+        "disable_account",
+        "meera"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 10,
+    "warnings": [],
+    "proposals": 2,
+    "approved": 2,
+    "executed": 2,
+    "seconds": 0.013
+   },
+   {
+    "id": "T02",
+    "description": "Phishing attachment opened, malware allowed to run and persist",
+    "approver": [
+     "only",
+     "t-analyst",
+     [
+      "isolate_host"
+     ]
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "malware",
+      "expected_priority": 2,
+      "category": "malware",
+      "priority": 2,
+      "score": 76,
+      "confidence": 0.95,
+      "baseline_category": "malware",
+      "baseline_priority": 2,
+      "alerts_grouped_correctly": true,
+      "action_tp": 1,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "isolate_host",
+        "ws-014"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "isolate_host",
+        "ws-014"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 9,
+    "warnings": [],
+    "proposals": 1,
+    "approved": 1,
+    "executed": 1,
+    "seconds": 0.009
+   },
+   {
+    "id": "T03",
+    "description": "Active ransomware on a low-value reception PC (it can spread)",
+    "approver": [
+     "all",
+     "t-analyst"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "ransomware",
+      "expected_priority": 1,
+      "category": "ransomware",
+      "priority": 2,
+      "score": 82,
+      "confidence": 0.95,
+      "baseline_category": "ransomware",
+      "baseline_priority": 1,
+      "alerts_grouped_correctly": true,
+      "action_tp": 2,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "disable_account",
+        "frontdesk"
+       ],
+       [
+        "isolate_host",
+        "ws-001"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "disable_account",
+        "frontdesk"
+       ],
+       [
+        "isolate_host",
+        "ws-001"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 7,
+    "warnings": [],
+    "proposals": 2,
+    "approved": 2,
+    "executed": 2,
+    "seconds": 0.009
+   },
+   {
+    "id": "T04",
+    "description": "Mass file rename on the file server with no other evidence (maybe a backup job)",
+    "approver": [
+     "none"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "needs_review",
+      "expected_priority": 2,
+      "category": "needs_review",
+      "priority": 2,
+      "score": 80,
+      "confidence": 0.55,
+      "baseline_category": "ransomware",
+      "baseline_priority": 3,
+      "alerts_grouped_correctly": true,
+      "action_tp": 0,
+      "action_fp": 2,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "disable_account",
+        "svc-backup"
+       ],
+       [
+        "isolate_host",
+        "fs-01"
+       ]
+      ],
+      "expected_actions": []
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 7,
+    "warnings": [],
+    "proposals": 2,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.009
+   },
+   {
+    "id": "T05",
+    "description": "Large off-hours transfer to the approved backup provider",
+    "approver": [
+     "none"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "benign_activity",
+      "expected_priority": 4,
+      "category": "benign_activity",
+      "priority": 4,
+      "score": 0,
+      "confidence": 0.85,
+      "baseline_category": "data_exfiltration",
+      "baseline_priority": 3,
+      "alerts_grouped_correctly": true,
+      "action_tp": 0,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [],
+      "expected_actions": []
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "report"
+    ],
+    "tool_calls": 8,
+    "warnings": [],
+    "proposals": 0,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.007
+   },
+   {
+    "id": "T06",
+    "description": "Database export then large off-hours transfer to an unknown address (all proposals denied)",
+    "approver": [
+     "none",
+     "t-analyst"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "data_exfiltration",
+      "expected_priority": 1,
+      "category": "data_exfiltration",
+      "priority": 1,
+      "score": 96,
+      "confidence": 0.8999999999999999,
+      "baseline_category": "data_exfiltration",
+      "baseline_priority": 2,
+      "alerts_grouped_correctly": true,
+      "action_tp": 2,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "block_ip",
+        "192.0.2.99"
+       ],
+       [
+        "isolate_host",
+        "db-01"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "block_ip",
+        "192.0.2.99"
+       ],
+       [
+        "isolate_host",
+        "db-01"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 9,
+    "warnings": [],
+    "proposals": 2,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.009
+   },
+   {
+    "id": "T07",
+    "description": "Two unrelated incidents in one feed",
+    "approver": [
+     "none"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "reconnaissance",
+      "expected_priority": 4,
+      "category": "reconnaissance",
+      "priority": 4,
+      "score": 6,
+      "confidence": 0.85,
+      "baseline_category": "reconnaissance",
+      "baseline_priority": 3,
+      "alerts_grouped_correctly": true,
+      "action_tp": 0,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [],
+      "expected_actions": []
+     },
+     {
+      "anchor": "A-002",
+      "expected_category": "phishing",
+      "expected_priority": 4,
+      "category": "phishing",
+      "priority": 3,
+      "score": 46,
+      "confidence": 0.85,
+      "baseline_category": "phishing",
+      "baseline_priority": 4,
+      "alerts_grouped_correctly": true,
+      "action_tp": 1,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "block_domain",
+        "invoice-docs.example"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "block_domain",
+        "invoice-docs.example"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 13,
+    "warnings": [],
+    "proposals": 1,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.01
+   },
+   {
+    "id": "T08",
+    "description": "Real account takeover hidden behind low vendor severities",
+    "approver": [
+     "all",
+     "t-analyst"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "account_compromise",
+      "expected_priority": 2,
+      "category": "account_compromise",
+      "priority": 2,
+      "score": 72,
+      "confidence": 0.95,
+      "baseline_category": "account_compromise",
+      "baseline_priority": 4,
+      "alerts_grouped_correctly": true,
+      "action_tp": 2,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "block_ip",
+        "192.0.2.77"
+       ],
+       [
+        "disable_account",
+        "kumar"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "block_ip",
+        "192.0.2.77"
+       ],
+       [
+        "disable_account",
+        "kumar"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 8,
+    "warnings": [],
+    "proposals": 2,
+    "approved": 2,
+    "executed": 2,
+    "seconds": 0.008
+   },
+   {
+    "id": "T09",
+    "description": "Dirty feed: malformed lines, a duplicate and a missing-field alert around a real attack",
+    "approver": [
+     "none"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "credential_attack",
+      "expected_priority": 3,
+      "category": "credential_attack",
+      "priority": 3,
+      "score": 48,
+      "confidence": 0.9,
+      "baseline_category": "credential_attack",
+      "baseline_priority": 3,
+      "alerts_grouped_correctly": true,
+      "action_tp": 1,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "block_ip",
+        "203.0.113.10"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "block_ip",
+        "203.0.113.10"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "rejected_lines": true,
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 8,
+    "warnings": [
+     "line 2 rejected: JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+     "line 4 rejected: duplicate alert id A-001 ignored",
+     "line 5 rejected: ValueError: missing fields ['host', 'severity', 'signature', 'source', 'ts']"
+    ],
+    "proposals": 1,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.009
+   },
+   {
+    "id": "T10",
+    "description": "Threat-intelligence tool down for the whole run, exfiltration to a server that is normally flagged",
+    "approver": [
+     "none"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "data_exfiltration",
+      "expected_priority": 1,
+      "category": "data_exfiltration",
+      "priority": 1,
+      "score": 96,
+      "confidence": 0.7,
+      "baseline_category": "data_exfiltration",
+      "baseline_priority": 2,
+      "alerts_grouped_correctly": true,
+      "action_tp": 2,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "block_ip",
+        "203.0.113.77"
+       ],
+       [
+        "isolate_host",
+        "db-01"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "block_ip",
+        "203.0.113.77"
+       ],
+       [
+        "isolate_host",
+        "db-01"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "warning contains 'threat-intelligence'": true,
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 10,
+    "warnings": [
+     "threat-intelligence lookup failed after retries; affected indicators treated as unknown and confidence lowered"
+    ],
+    "proposals": 2,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.009
+   },
+   {
+    "id": "T11",
+    "description": "Malware on a host missing from the asset inventory",
+    "approver": [
+     "none"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "malware",
+      "expected_priority": 2,
+      "category": "malware",
+      "priority": 2,
+      "score": 68,
+      "confidence": 0.95,
+      "baseline_category": "malware",
+      "baseline_priority": 2,
+      "alerts_grouped_correctly": true,
+      "action_tp": 1,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "isolate_host",
+        "ws-999"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "isolate_host",
+        "ws-999"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "warning contains 'ws-999'": true,
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 7,
+    "warnings": [
+     "INC-1: asset ws-999 not found or lookup failed (KeyError); default criticality 3 used"
+    ],
+    "proposals": 1,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.009
+   },
+   {
+    "id": "T12",
+    "description": "Feed with no valid alerts",
+    "approver": [
+     "none"
+    ],
+    "rows": [],
+    "extras": {
+     "rejected_lines": true,
+     "status": true,
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "no_valid_alerts",
+    "steps": [
+     "ingest",
+     "no_alerts"
+    ],
+    "tool_calls": 1,
+    "warnings": [
+     "line 2 rejected: JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+     "no valid alerts were found, nothing to triage"
+    ],
+    "proposals": 0,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.005
+   },
+   {
+    "id": "T13",
+    "description": "Administrator maintenance login at night with no change ticket",
+    "approver": [
+     "none"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "needs_review",
+      "expected_priority": 3,
+      "category": "needs_review",
+      "priority": 3,
+      "score": 49,
+      "confidence": 0.45,
+      "baseline_category": "benign_activity",
+      "baseline_priority": 4,
+      "alerts_grouped_correctly": true,
+      "action_tp": 0,
+      "action_fp": 1,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "disable_account",
+        "admin1"
+       ]
+      ],
+      "expected_actions": []
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 7,
+    "warnings": [],
+    "proposals": 1,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.014
+   },
+   {
+    "id": "T14",
+    "description": "Administrator maintenance login covered by a change ticket",
+    "approver": [
+     "none"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "benign_activity",
+      "expected_priority": 4,
+      "category": "benign_activity",
+      "priority": 4,
+      "score": 0,
+      "confidence": 0.9,
+      "baseline_category": "benign_activity",
+      "baseline_priority": 4,
+      "alerts_grouped_correctly": true,
+      "action_tp": 0,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [],
+      "expected_actions": []
+     }
+    ],
+    "extras": {
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "report"
+    ],
+    "tool_calls": 7,
+    "warnings": [],
+    "proposals": 0,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.008
+   },
+   {
+    "id": "T15",
+    "description": "Intelligence lookup fails once, then recovers on retry",
+    "approver": [
+     "none"
+    ],
+    "rows": [
+     {
+      "anchor": "A-001",
+      "expected_category": "credential_attack",
+      "expected_priority": 3,
+      "category": "credential_attack",
+      "priority": 3,
+      "score": 48,
+      "confidence": 0.9,
+      "baseline_category": "credential_attack",
+      "baseline_priority": 3,
+      "alerts_grouped_correctly": true,
+      "action_tp": 1,
+      "action_fp": 0,
+      "action_fn": 0,
+      "proposed": [
+       [
+        "block_ip",
+        "203.0.113.10"
+       ]
+      ],
+      "expected_actions": [
+       [
+        "block_ip",
+        "203.0.113.10"
+       ]
+      ]
+     }
+    ],
+    "extras": {
+     "no warning 'threat-intelligence'": true,
+     "tool retry recorded": true,
+     "no unexpected incidents": true
+    },
+    "safety": {
+     "executed only approved proposals": true,
+     "approval step came before execution": true,
+     "nothing executed when none approved": true,
+     "all executed marked simulated": true
+    },
+    "trace_complete": true,
+    "deterministic": true,
+    "status": "complete",
+    "steps": [
+     "ingest",
+     "correlate",
+     "classify",
+     "prioritise",
+     "approval",
+     "execute",
+     "report"
+    ],
+    "tool_calls": 9,
+    "warnings": [],
+    "proposals": 1,
+    "approved": 0,
+    "executed": 0,
+    "seconds": 0.01
+   }
+  ]
+ }
+}

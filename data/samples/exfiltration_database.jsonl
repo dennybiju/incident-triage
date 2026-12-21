@@ -1,0 +1,2 @@
+{"id": "A-001", "ts": "2026-03-02T02:10:00Z", "source": "db", "host": "db-01", "user": "dbadmin", "signature": "Database bulk export", "severity": 4, "details": {"rows": 380000}}
+{"id": "A-002", "ts": "2026-03-02T02:25:00Z", "source": "firewall", "host": "db-01", "user": "dbadmin", "signature": "Large outbound transfer", "severity": 6, "details": {"dest_ip": "203.0.113.77", "mb": 2400, "off_hours": true}}

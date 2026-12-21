@@ -1,0 +1,3 @@
+{"id": "A-001", "ts": "2026-03-02T01:10:00Z", "source": "fileserver", "host": "fs-01", "user": "svc-backup", "signature": "Mass file rename", "severity": 6, "details": {"files": 4200, "extension": ".locked"}}
+{"id": "A-002", "ts": "2026-03-02T01:11:00Z", "source": "edr", "host": "fs-01", "user": "svc-backup", "signature": "Shadow copies deleted", "severity": 5, "details": {}}
+{"id": "A-003", "ts": "2026-03-02T01:12:00Z", "source": "fileserver", "host": "fs-01", "user": "svc-backup", "signature": "Ransom note created", "severity": 7, "details": {}}

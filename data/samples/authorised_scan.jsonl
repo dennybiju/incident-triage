@@ -1,0 +1,1 @@
+{"id": "A-001", "ts": "2026-03-02T22:00:00Z", "source": "firewall", "host": "print-01", "user": null, "signature": "Port scan detected", "severity": 7, "details": {"src_ip": "198.51.100.5", "ports": 1024}}

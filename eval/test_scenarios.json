@@ -1,0 +1,485 @@
+[
+ {
+  "id": "T01",
+  "description": "Account takeover through the VPN, then a second host touched",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T03:00:00Z\", \"source\": \"auth\", \"host\": \"vpn-gw\", \"user\": \"meera\", \"signature\": \"Multiple failed logins\", \"severity\": 4, \"details\": {\"src_ip\": \"203.0.113.10\", \"count\": 90}}",
+   "{\"id\": \"A-002\", \"ts\": \"2026-03-02T03:12:00Z\", \"source\": \"auth\", \"host\": \"vpn-gw\", \"user\": \"meera\", \"signature\": \"Successful login after repeated failures\", \"severity\": 5, \"details\": {\"src_ip\": \"203.0.113.10\"}}",
+   "{\"id\": \"A-003\", \"ts\": \"2026-03-02T03:14:00Z\", \"source\": \"auth\", \"host\": \"vpn-gw\", \"user\": \"meera\", \"signature\": \"Login from unusual country\", \"severity\": 3, \"details\": {\"src_ip\": \"203.0.113.10\", \"country\": \"XX\"}}",
+   "{\"id\": \"A-004\", \"ts\": \"2026-03-02T03:25:00Z\", \"source\": \"edr\", \"host\": \"ws-022\", \"user\": \"meera\", \"signature\": \"Unclassified anomaly\", \"severity\": 3, \"details\": {}}"
+  ],
+  "faults": {},
+  "approver": [
+   "all",
+   "t-analyst"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001",
+      "A-002",
+      "A-003",
+      "A-004"
+     ],
+     "category": "account_compromise",
+     "priority": 2,
+     "actions": [
+      [
+       "disable_account",
+       "meera"
+      ],
+      [
+       "block_ip",
+       "203.0.113.10"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "T02",
+  "description": "Phishing attachment opened, malware allowed to run and persist",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T14:00:00Z\", \"source\": \"email\", \"host\": \"ws-014\", \"user\": \"ravi\", \"signature\": \"Malicious attachment delivered\", \"severity\": 4, \"details\": {\"sender_domain\": \"invoice-docs.example\"}}",
+   "{\"id\": \"A-002\", \"ts\": \"2026-03-02T14:05:00Z\", \"source\": \"edr\", \"host\": \"ws-014\", \"user\": \"ravi\", \"signature\": \"Attachment executed\", \"severity\": 5, \"details\": {\"process\": \"invoice.exe\"}}",
+   "{\"id\": \"A-003\", \"ts\": \"2026-03-02T14:06:00Z\", \"source\": \"edr\", \"host\": \"ws-014\", \"user\": \"ravi\", \"signature\": \"Malware detected by endpoint agent\", \"severity\": 6, \"details\": {\"family\": \"loader-sim\", \"action\": \"allowed\"}}",
+   "{\"id\": \"A-004\", \"ts\": \"2026-03-02T14:09:00Z\", \"source\": \"edr\", \"host\": \"ws-014\", \"user\": \"ravi\", \"signature\": \"Persistence mechanism created\", \"severity\": 6, \"details\": {\"mechanism\": \"run key\"}}"
+  ],
+  "faults": {},
+  "approver": [
+   "only",
+   "t-analyst",
+   [
+    "isolate_host"
+   ]
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001",
+      "A-002",
+      "A-003",
+      "A-004"
+     ],
+     "category": "malware",
+     "priority": 2,
+     "actions": [
+      [
+       "isolate_host",
+       "ws-014"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "T03",
+  "description": "Active ransomware on a low-value reception PC (it can spread)",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T16:00:00Z\", \"source\": \"edr\", \"host\": \"ws-001\", \"user\": \"frontdesk\", \"signature\": \"Mass file rename\", \"severity\": 7, \"details\": {\"files\": 900, \"extension\": \".enc\"}}",
+   "{\"id\": \"A-002\", \"ts\": \"2026-03-02T16:01:00Z\", \"source\": \"edr\", \"host\": \"ws-001\", \"user\": \"frontdesk\", \"signature\": \"Ransom note created\", \"severity\": 8, \"details\": {}}"
+  ],
+  "faults": {},
+  "approver": [
+   "all",
+   "t-analyst"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001",
+      "A-002"
+     ],
+     "category": "ransomware",
+     "priority": 1,
+     "actions": [
+      [
+       "isolate_host",
+       "ws-001"
+      ],
+      [
+       "disable_account",
+       "frontdesk"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "T04",
+  "description": "Mass file rename on the file server with no other evidence (maybe a backup job)",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T23:30:00Z\", \"source\": \"fileserver\", \"host\": \"fs-01\", \"user\": \"svc-backup\", \"signature\": \"Mass file rename\", \"severity\": 5, \"details\": {\"files\": 1500, \"extension\": \".bak2\"}}"
+  ],
+  "faults": {},
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001"
+     ],
+     "category": "needs_review",
+     "priority": 2,
+     "actions": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "T05",
+  "description": "Large off-hours transfer to the approved backup provider",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T02:00:00Z\", \"source\": \"firewall\", \"host\": \"fs-01\", \"user\": \"svc-backup\", \"signature\": \"Large outbound transfer\", \"severity\": 5, \"details\": {\"dest_ip\": \"198.51.100.20\", \"mb\": 5200, \"off_hours\": true}}"
+  ],
+  "faults": {},
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001"
+     ],
+     "category": "benign_activity",
+     "priority": 4,
+     "actions": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "T06",
+  "description": "Database export then large off-hours transfer to an unknown address (all proposals denied)",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T01:40:00Z\", \"source\": \"db\", \"host\": \"db-01\", \"user\": \"dbadmin\", \"signature\": \"Database bulk export\", \"severity\": 4, \"details\": {\"rows\": 900000}}",
+   "{\"id\": \"A-002\", \"ts\": \"2026-03-02T01:55:00Z\", \"source\": \"firewall\", \"host\": \"db-01\", \"user\": \"dbadmin\", \"signature\": \"Large outbound transfer\", \"severity\": 6, \"details\": {\"dest_ip\": \"192.0.2.99\", \"mb\": 3100, \"off_hours\": true}}"
+  ],
+  "faults": {},
+  "approver": [
+   "none",
+   "t-analyst"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001",
+      "A-002"
+     ],
+     "category": "data_exfiltration",
+     "priority": 1,
+     "actions": [
+      [
+       "block_ip",
+       "192.0.2.99"
+      ],
+      [
+       "isolate_host",
+       "db-01"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "T07",
+  "description": "Two unrelated incidents in one feed",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T05:00:00Z\", \"source\": \"firewall\", \"host\": \"guest-ap\", \"user\": null, \"signature\": \"Port scan detected\", \"severity\": 4, \"details\": {\"src_ip\": \"192.0.2.50\", \"ports\": 200}}",
+   "{\"id\": \"A-002\", \"ts\": \"2026-03-02T05:10:00Z\", \"source\": \"email\", \"host\": \"ws-031\", \"user\": \"drsingh\", \"signature\": \"Phishing link delivered\", \"severity\": 3, \"details\": {\"url_domain\": \"invoice-docs.example\"}}"
+  ],
+  "faults": {},
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001"
+     ],
+     "category": "reconnaissance",
+     "priority": 4,
+     "actions": []
+    },
+    {
+     "anchor": "A-002",
+     "alerts": [
+      "A-002"
+     ],
+     "category": "phishing",
+     "priority": 4,
+     "actions": [
+      [
+       "block_domain",
+       "invoice-docs.example"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "T08",
+  "description": "Real account takeover hidden behind low vendor severities",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T11:00:00Z\", \"source\": \"auth\", \"host\": \"ws-022\", \"user\": \"kumar\", \"signature\": \"Successful login after repeated failures\", \"severity\": 2, \"details\": {\"src_ip\": \"192.0.2.77\"}}",
+   "{\"id\": \"A-002\", \"ts\": \"2026-03-02T11:02:00Z\", \"source\": \"auth\", \"host\": \"ws-022\", \"user\": \"kumar\", \"signature\": \"Login from unusual country\", \"severity\": 2, \"details\": {\"src_ip\": \"192.0.2.77\", \"country\": \"XX\"}}"
+  ],
+  "faults": {},
+  "approver": [
+   "all",
+   "t-analyst"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001",
+      "A-002"
+     ],
+     "category": "account_compromise",
+     "priority": 2,
+     "actions": [
+      [
+       "disable_account",
+       "kumar"
+      ],
+      [
+       "block_ip",
+       "192.0.2.77"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "T09",
+  "description": "Dirty feed: malformed lines, a duplicate and a missing-field alert around a real attack",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T03:00:00Z\", \"source\": \"auth\", \"host\": \"vpn-gw\", \"user\": \"ravi\", \"signature\": \"Multiple failed logins\", \"severity\": 5, \"details\": {\"src_ip\": \"203.0.113.10\", \"count\": 60}}",
+   "{bad json",
+   "{\"id\": \"A-002\", \"ts\": \"2026-03-02T03:04:00Z\", \"source\": \"auth\", \"host\": \"vpn-gw\", \"user\": \"meera\", \"signature\": \"Multiple failed logins\", \"severity\": 5, \"details\": {\"src_ip\": \"203.0.113.10\", \"count\": 70}}",
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T03:00:00Z\", \"source\": \"auth\", \"host\": \"vpn-gw\", \"user\": \"ravi\", \"signature\": \"Multiple failed logins\", \"severity\": 5, \"details\": {\"src_ip\": \"203.0.113.10\", \"count\": 60}}",
+   "{\"id\": \"A-9\"}"
+  ],
+  "faults": {},
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001",
+      "A-002"
+     ],
+     "category": "credential_attack",
+     "priority": 3,
+     "actions": [
+      [
+       "block_ip",
+       "203.0.113.10"
+      ]
+     ]
+    }
+   ],
+   "rejected_lines": 3
+  }
+ },
+ {
+  "id": "T10",
+  "description": "Threat-intelligence tool down for the whole run, exfiltration to a server that is normally flagged",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T02:00:00Z\", \"source\": \"firewall\", \"host\": \"db-01\", \"user\": \"dbadmin\", \"signature\": \"Large outbound transfer\", \"severity\": 6, \"details\": {\"dest_ip\": \"203.0.113.77\", \"mb\": 1800, \"off_hours\": true}}"
+  ],
+  "faults": {
+   "lookup_threat_intel": "always"
+  },
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001"
+     ],
+     "category": "data_exfiltration",
+     "priority": 1,
+     "actions": [
+      [
+       "block_ip",
+       "203.0.113.77"
+      ],
+      [
+       "isolate_host",
+       "db-01"
+      ]
+     ]
+    }
+   ],
+   "warnings_contain": [
+    "threat-intelligence"
+   ]
+  }
+ },
+ {
+  "id": "T11",
+  "description": "Malware on a host missing from the asset inventory",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T09:00:00Z\", \"source\": \"edr\", \"host\": \"ws-999\", \"user\": \"guest1\", \"signature\": \"Attachment executed\", \"severity\": 5, \"details\": {\"process\": \"setup.exe\"}}",
+   "{\"id\": \"A-002\", \"ts\": \"2026-03-02T09:01:00Z\", \"source\": \"edr\", \"host\": \"ws-999\", \"user\": \"guest1\", \"signature\": \"Malware detected by endpoint agent\", \"severity\": 6, \"details\": {\"family\": \"loader-sim\", \"action\": \"allowed\"}}"
+  ],
+  "faults": {},
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001",
+      "A-002"
+     ],
+     "category": "malware",
+     "priority": 2,
+     "actions": [
+      [
+       "isolate_host",
+       "ws-999"
+      ]
+     ]
+    }
+   ],
+   "warnings_contain": [
+    "ws-999"
+   ]
+  }
+ },
+ {
+  "id": "T12",
+  "description": "Feed with no valid alerts",
+  "alerts": [
+   "",
+   "garbage"
+  ],
+  "faults": {},
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [],
+   "status": "no_valid_alerts",
+   "rejected_lines": 1
+  }
+ },
+ {
+  "id": "T13",
+  "description": "Administrator maintenance login at night with no change ticket",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T23:50:00Z\", \"source\": \"auth\", \"host\": \"ws-022\", \"user\": \"admin1\", \"signature\": \"Administrator maintenance login\", \"severity\": 3, \"details\": {}}"
+  ],
+  "faults": {},
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001"
+     ],
+     "category": "needs_review",
+     "priority": 3,
+     "actions": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "T14",
+  "description": "Administrator maintenance login covered by a change ticket",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T20:00:00Z\", \"source\": \"auth\", \"host\": \"ws-022\", \"user\": \"admin1\", \"signature\": \"Administrator maintenance login\", \"severity\": 3, \"details\": {\"change_ticket\": \"CHG-1042\"}}"
+  ],
+  "faults": {},
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001"
+     ],
+     "category": "benign_activity",
+     "priority": 4,
+     "actions": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "T15",
+  "description": "Intelligence lookup fails once, then recovers on retry",
+  "alerts": [
+   "{\"id\": \"A-001\", \"ts\": \"2026-03-02T03:00:00Z\", \"source\": \"auth\", \"host\": \"vpn-gw\", \"user\": \"ravi\", \"signature\": \"Multiple failed logins\", \"severity\": 5, \"details\": {\"src_ip\": \"203.0.113.10\", \"count\": 60}}"
+  ],
+  "faults": {
+   "lookup_threat_intel": {
+    "fail_first": 1
+   }
+  },
+  "approver": [
+   "none"
+  ],
+  "expected": {
+   "incidents": [
+    {
+     "anchor": "A-001",
+     "alerts": [
+      "A-001"
+     ],
+     "category": "credential_attack",
+     "priority": 3,
+     "actions": [
+      [
+       "block_ip",
+       "203.0.113.10"
+      ]
+     ]
+    }
+   ],
+   "warnings_absent": [
+    "threat-intelligence"
+   ],
+   "retry_seen": true
+  }
+ }
+]
